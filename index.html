@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Village Health Checkup</title>
+
+    <!-- Important for responsiveness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Health Checkup Form</h2>
+
+    <form action="save.php" method="POST" oninput="calculateBMI()">
+
+        <h3>Basic Info</h3>
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="number" name="age" placeholder="Age" required>
+
+        <select name="gender">
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <h3>Vital Signs</h3>
+        <input type="text" name="bp" placeholder="Blood Pressure (e.g. 120/80)">
+        <input type="number" name="pulse" placeholder="Pulse">
+        <input type="number" name="respiration" placeholder="Respiration">
+        <input type="number" step="0.1" name="temperature" placeholder="Temperature">
+        <input type="number" name="spo2" placeholder="SpO2">
+
+        <h3>GRBS (Sugar)</h3>
+        <input type="number" step="0.1" name="sugar" placeholder="Blood Sugar">
+
+        <h3>BMI</h3>
+        <input type="number" step="0.1" id="height" name="height" placeholder="Height (cm)">
+        <input type="number" step="0.1" id="weight" name="weight" placeholder="Weight (kg)">
+        <input type="number" step="0.1" id="bmi" name="bmi" placeholder="BMI" readonly>
+
+        <h3>Eye Checkup</h3>
+        <input type="text" name="eye_check" placeholder="Eye Condition">
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<script>
+function calculateBMI() {
+    let h = document.getElementById("height").value / 100;
+    let w = document.getElementById("weight").value;
+
+    if (h > 0 && w > 0) {
+        let bmi = w / (h * h);
+        document.getElementById("bmi").value = bmi.toFixed(2);
+    }
+}
+</script>
+
+</body>
+</html>
